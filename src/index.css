@@ -211,4 +211,37 @@
   .login-scope .lg-field {
     transition: none !important;
   }
+  .holiday-bulb,
+  .holiday-frost {
+    animation: none !important;
+  }
 }
+
+@keyframes holidayTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes holidayFrostShimmer {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 0.98;
+  }
+}
+
+.holiday-bulb {
+  animation: holidayTwinkle 2.8s ease-in-out infinite;
+}
+
+.holiday-frost {
+  animation: holidayFrostShimmer 5s ease-in-out infinite;
+}
+

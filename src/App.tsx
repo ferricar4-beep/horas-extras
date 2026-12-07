@@ -24,7 +24,8 @@ import {
   LockKeyhole,
   Eye,
   EyeOff,
-  ArrowRight
+  ArrowRight,
+  Snowflake
 } from 'lucide-react';
 
 import { Registro, AuxiliarStats, PeriodoFiltro, NavTab, CargoTipo, JustificacionDia } from './types';
@@ -58,6 +59,7 @@ import { AlertasView } from './components/AlertasView';
 import { ConfiguracionView } from './components/ConfiguracionView';
 import { PrivacyModal } from './components/PrivacyModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { HolidayAtmosphere, SantaHatAccent, FrostIciclesRim } from './components/HolidayAtmosphere';
 
 import {
   obtenerRegistros,
@@ -407,6 +409,18 @@ export default function App() {
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
   const [loginBgError, setLoginBgError] = useState<boolean>(false);
+  const [holidayMode, setHolidayMode] = useState<boolean>(() => {
+    const stored = safeLocalStorage.getItem('ferricar_holiday_mode');
+    return stored === null ? true : stored === 'true';
+  });
+
+  const toggleHolidayMode = () => {
+    setHolidayMode(prev => {
+      const next = !prev;
+      safeLocalStorage.setItem('ferricar_holiday_mode', String(next));
+      return next;
+    });
+  };
 
   const triggerLoginSuccess = (role: 'admin' | 'auxiliar', name: string) => {
     setIsWelcoming(true);
@@ -1517,6 +1531,7 @@ export default function App() {
 
     return (
       <div className="min-h-screen bg-slate-900 font-sans text-white flex items-center justify-center p-4 relative overflow-hidden">
+        <HolidayAtmosphere enabled={holidayMode} variant="dark" showTopLights />
         <div className="absolute top-[-20%] left-[-20%] w-[60%] h-[60%] rounded-full bg-indigo-500/10 blur-[140px]" />
         <div className="absolute bottom-[-20%] right-[-20%] w-[60%] h-[60%] rounded-full bg-indigo-600/10 blur-[140px]" />
 
@@ -1610,11 +1625,17 @@ export default function App() {
           style={{ background: 'color-mix(in oklab, var(--primary) 15%, transparent)' }}
         />
 
+        {/* Capa (d): Nieve, cristales de hielo y guirnalda navideña */}
+        <HolidayAtmosphere enabled={holidayMode} variant="dark" showTopLights />
+
         {/* HEADER */}
         <header className="relative z-10 w-full max-w-[1320px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="glass-subtle w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+            <div className="glass-subtle w-11 h-11 rounded-xl flex items-center justify-center shrink-0 relative">
               <Truck className="w-5 h-5" style={{ color: 'var(--primary)' }} aria-hidden="true" />
+              {holidayMode && (
+                <SantaHatAccent className="w-7 h-5 absolute -top-2.5 -right-2 rotate-12 drop-shadow" />
+              )}
             </div>
             <div className="min-w-0">
               <div
@@ -1632,29 +1653,45 @@ export default function App() {
             </div>
           </div>
 
-          <div
-            className="glass-subtle rounded-full px-3.5 py-1.5 flex items-center gap-2 shrink-0"
-            role="status"
-            aria-live="polite"
-          >
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              {isBrowserOnline && (
-                <span
-                  className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                  style={{ backgroundColor: 'var(--success)' }}
-                />
-              )}
-              <span
-                className="relative inline-flex rounded-full h-2 w-2"
-                style={{ backgroundColor: isBrowserOnline ? 'var(--success)' : 'var(--destructive)' }}
-              />
-            </span>
-            <span
-              className="font-login-mono text-[10px] uppercase tracking-[0.14em]"
-              style={{ color: 'var(--foreground)' }}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={toggleHolidayMode}
+              title={holidayMode ? 'Desactivar efecto navideño' : 'Activar efecto navideño'}
+              aria-pressed={holidayMode}
+              className="glass-subtle rounded-full px-3 py-1.5 flex items-center gap-1.5 cursor-pointer transition-opacity hover:opacity-90 focus-visible:outline-none"
+              style={{ color: holidayMode ? 'var(--primary)' : 'var(--muted-foreground)' }}
             >
-              {isBrowserOnline ? 'Conectado' : 'Sin conexión'}
-            </span>
+              <Snowflake className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="font-login-mono text-[10px] uppercase tracking-[0.14em] hidden sm:inline">
+                Navidad
+              </span>
+            </button>
+
+            <div
+              className="glass-subtle rounded-full px-3.5 py-1.5 flex items-center gap-2 shrink-0"
+              role="status"
+              aria-live="polite"
+            >
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                {isBrowserOnline && (
+                  <span
+                    className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+                    style={{ backgroundColor: 'var(--success)' }}
+                  />
+                )}
+                <span
+                  className="relative inline-flex rounded-full h-2 w-2"
+                  style={{ backgroundColor: isBrowserOnline ? 'var(--success)' : 'var(--destructive)' }}
+                />
+              </span>
+              <span
+                className="font-login-mono text-[10px] uppercase tracking-[0.14em]"
+                style={{ color: 'var(--foreground)' }}
+              >
+                {isBrowserOnline ? 'Conectado' : 'Sin conexión'}
+              </span>
+            </div>
           </div>
         </header>
 
@@ -1725,6 +1762,13 @@ export default function App() {
               />
 
               <div className="glass-panel relative rounded-[28px] p-6 sm:p-7 overflow-hidden">
+                {/* Borde superior de escarcha/hielo cuando está activo el modo navideño */}
+                {holidayMode && (
+                  <FrostIciclesRim
+                    tone="dark"
+                    className="absolute inset-x-0 top-0 w-full h-3.5 opacity-80"
+                  />
+                )}
                 {/* Línea de luz superior */}
                 <div
                   aria-hidden="true"
@@ -1937,6 +1981,8 @@ export default function App() {
   return (
     <ErrorBoundary>
       <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex antialiased">
+        <HolidayAtmosphere enabled={holidayMode} variant="light" />
+
         {/* 1. SIDEBAR PRINCIPAL (Columna Izquierda) */}
         <Sidebar
           activeTab={activeTab}
@@ -1949,6 +1995,7 @@ export default function App() {
           setIsMobileOpen={setIsMobileSidebarOpen}
           onOpenPrivacy={() => setIsPrivacyModalOpen(true)}
           onOpenChangePin={() => setIsChangingOwnPin(true)}
+          holidayMode={holidayMode}
         />
 
         {/* 2. ÁREA DE CONTENIDO (Columna Derecha / Main) */}
@@ -1967,6 +2014,8 @@ export default function App() {
             busquedaGlobal={busquedaGlobal}
             setBusquedaGlobal={setBusquedaGlobal}
             totalRegistrosCount={registros.length}
+            holidayMode={holidayMode}
+            onToggleHoliday={toggleHolidayMode}
           />
 
           {/* Contenido Principal con Vistas Modulares */}

@@ -20,6 +20,7 @@ import {
   Key
 } from 'lucide-react';
 import { NavTab } from '../types';
+import { SantaHatAccent } from './HolidayAtmosphere';
 
 interface SidebarProps {
   activeTab: NavTab;
@@ -36,6 +37,7 @@ interface SidebarProps {
   onOpenNewTurno?: () => void;
   onOpenPrivacy?: () => void;
   onOpenChangePin?: () => void;
+  holidayMode?: boolean;
 }
 
 type NavItem = {
@@ -60,6 +62,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isOnline = true,
   onOpenPrivacy,
   onOpenChangePin,
+  holidayMode = false,
 }) => {
   const effectiveAlertCount = alertCount !== undefined ? alertCount : alertasCount;
 
@@ -91,12 +94,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const navContent = (
-    <div className="flex flex-col h-full bg-slate-900 text-slate-100 select-none border-r border-slate-800">
+    <div className="flex flex-col h-full bg-slate-900 text-slate-100 select-none border-r border-slate-800 relative">
       {/* 1. Header de Marca FERRICAR */}
-      <div className="p-4 sm:p-5 border-b border-slate-800/80 flex items-center justify-between">
+      <div className="p-4 sm:p-5 border-b border-slate-800/80 flex items-center justify-between relative overflow-hidden">
+        {holidayMode && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 flex justify-around px-3">
+            {['#F59E0B', '#38BDF8', '#10B981', '#F43F5E', '#818CF8', '#F59E0B'].map((c, idx) => (
+              <span
+                key={idx}
+                className="holiday-bulb w-1.5 h-2 rounded-b-full"
+                style={{
+                  backgroundColor: c,
+                  boxShadow: `0 2px 6px ${c}`,
+                  animationDelay: `${idx * 0.45}s`,
+                }}
+              />
+            ))}
+          </div>
+        )}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-indigo-950/40 shrink-0">
+          <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-indigo-950/40 shrink-0">
             <TrendingUp className="w-5 h-5 text-white" />
+            {holidayMode && (
+              <SantaHatAccent className="w-6 h-5 absolute -top-2.5 -right-2 rotate-12 drop-shadow" />
+            )}
           </div>
           <div className="flex flex-col">
             <div className="flex items-center gap-1.5">

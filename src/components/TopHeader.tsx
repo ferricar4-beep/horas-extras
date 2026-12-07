@@ -9,9 +9,11 @@ import {
   CloudCheck,
   CheckCircle2,
   ShieldCheck,
-  UserCheck
+  UserCheck,
+  Snowflake
 } from 'lucide-react';
 import { NavTab } from '../types';
+import { FrostIciclesRim } from './HolidayAtmosphere';
 
 interface TopHeaderProps {
   activeTab: NavTab;
@@ -32,6 +34,8 @@ interface TopHeaderProps {
   onLogout?: () => void;
   periodoActivoTexto?: string;
   totalRegistrosCount?: number;
+  holidayMode?: boolean;
+  onToggleHoliday?: () => void;
 }
 
 export const TopHeader: React.FC<TopHeaderProps> = ({
@@ -52,6 +56,8 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   onLogout,
   periodoActivoTexto,
   totalRegistrosCount,
+  holidayMode = false,
+  onToggleHoliday,
 }) => {
   const handleOpenMobile = onOpenMobileSidebar || (() => setIsMobileOpen && setIsMobileOpen(true));
   const handleChangePin = onOpenChangePin || onOpenCambiarPin;
@@ -121,7 +127,13 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
     : (adminTitlesMap[activeTab] || adminTitlesMap.dashboard);
 
   return (
-    <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 py-3 transition-colors">
+    <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 py-3 transition-colors relative">
+      {holidayMode && (
+        <FrostIciclesRim
+          tone="light"
+          className="absolute left-0 right-0 -bottom-2.5 w-full h-2.5"
+        />
+      )}
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
         {/* Izquierda: Botón hamburguesa móvil + Breadcrumb / Título */}
         <div className="flex items-center gap-3">
@@ -179,6 +191,24 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             >
               <Key className="w-3.5 h-3.5 text-amber-500" />
               <span className="hidden sm:inline">{userRole === 'admin' ? 'Cambiar Clave' : 'Cambiar PIN'}</span>
+            </button>
+          )}
+
+          {/* Toggle visual Modo Navideño */}
+          {onToggleHoliday && (
+            <button
+              type="button"
+              onClick={onToggleHoliday}
+              title={holidayMode ? 'Desactivar efecto navideño' : 'Activar efecto navideño'}
+              aria-pressed={holidayMode}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold shadow-2xs transition-all cursor-pointer ${
+                holidayMode
+                  ? 'border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100'
+                  : 'border-slate-200 bg-white text-slate-500 hover:bg-slate-50'
+              }`}
+            >
+              <Snowflake className={`w-3.5 h-3.5 ${holidayMode ? 'text-sky-500' : 'text-slate-400'}`} />
+              <span className="hidden xl:inline">Navidad</span>
             </button>
           )}
 
