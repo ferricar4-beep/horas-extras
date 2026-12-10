@@ -60,6 +60,7 @@ import { ConfiguracionView } from './components/ConfiguracionView';
 import { PrivacyModal } from './components/PrivacyModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { HolidayAtmosphere, SantaHatAccent, FrostIciclesRim } from './components/HolidayAtmosphere';
+import { FerricarAIChat } from './components/FerricarAIChat';
 
 import {
   obtenerRegistros,
@@ -2216,7 +2217,7 @@ export default function App() {
               initial={{ opacity: 0, y: 20, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.95 }}
-              className={`fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl shadow-lg border text-xs font-semibold flex items-center gap-2.5 max-w-md ${
+              className={`fixed bottom-24 right-5 z-50 px-4 py-3 rounded-xl shadow-lg border text-xs font-semibold flex items-center gap-2.5 max-w-md ${
                 toastMessage.type === 'success'
                   ? 'bg-slate-900 text-emerald-300 border-emerald-500/30'
                   : toastMessage.type === 'error'
@@ -2502,6 +2503,24 @@ export default function App() {
             </div>
           )}
         </AnimatePresence>
+
+        {/* ASISTENTE INTELIGENTE FLOTANTE FERRICAR IA */}
+        <FerricarAIChat
+          userRole={userRole}
+          loggedAuxiliarName={loggedAuxiliarName}
+          registros={registros}
+          registrosFiltrados={registrosFiltrados}
+          statsAuxiliares={statsAuxiliares}
+          reporteFaltas={reporteFaltasAsistencia}
+          auxiliarCargos={auxiliarCargos}
+          listaAuxiliares={listaAuxiliaresUnicos}
+          appConfig={appConfig}
+          filtroPeriodo={filtroPeriodo}
+          filtroAuxiliar={filtroAuxiliar}
+          rangoFechasActivo={rangoFechasActivo}
+          diasHabilesEsperados={diasHabilesEsperadosActivos}
+          holidayMode={holidayMode}
+        />
 
         {/* MODAL DE POLÍTICAS DE PRIVACIDAD & HABEAS DATA */}
         <PrivacyModal
