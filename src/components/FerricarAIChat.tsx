@@ -21,7 +21,8 @@ import { AuxiliarStats, PeriodoFiltro, Registro } from '../types';
 import { formatoNombreCapital } from '../utils';
 import { buildFerricarAIContext, FaltasAuxiliarItem } from '../utils/aiContext';
 
-const FERRICAR_LOGO_URL = '/assets/aistudio/Logotipo_Ferricar_con_Swoosh_Rojo__1__106922e0.png';
+const FERRICAR_LOGO_DARKBG_URL = '/assets/ferricar-logo-darkbg.png';
+const FERRICAR_LOGO_LIGHTBG_URL = '/assets/ferricar-logo-transparent.png';
 
 interface ChatMessage {
   id: string;
@@ -550,17 +551,15 @@ export const FerricarAIChat: React.FC<FerricarAIChatProps> = ({
               aria-hidden="true"
               className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-indigo-500 via-violet-500 to-rose-500 opacity-35 blur-md group-hover:opacity-60 transition-opacity duration-300"
             />
-            <div className="relative flex items-center gap-3 rounded-2xl bg-[#0B1020] text-white pl-2 pr-4 py-2 border border-indigo-400/30 shadow-[0_18px_45px_-12px_rgba(15,23,42,0.7)] backdrop-blur-xl">
-              {/* Emblema blanco con el logo oficial Ferricar */}
-              <div className="bg-white rounded-xl px-2 py-1.5 shadow-inner flex items-center justify-center shrink-0">
-                <img
-                  src={FERRICAR_LOGO_URL}
-                  alt="Ferricar"
-                  className="h-5 w-auto object-contain"
-                />
-              </div>
+            <div className="relative flex items-center gap-3 rounded-2xl bg-[#0B1020]/95 text-white pl-3 pr-4 py-2 border border-indigo-400/30 shadow-[0_18px_45px_-12px_rgba(15,23,42,0.7)] backdrop-blur-xl">
+              {/* Logo Ferricar translúcido directamente sobre el fondo */}
+              <img
+                src={FERRICAR_LOGO_DARKBG_URL}
+                alt="Ferricar"
+                className="h-7 w-auto object-contain shrink-0 drop-shadow-[0_2px_10px_rgba(225,29,46,0.28)]"
+              />
 
-              <div className="flex flex-col items-start text-left pr-1">
+              <div className="flex flex-col items-start text-left border-l border-white/15 pl-2.5 pr-1">
                 <div className="flex items-center gap-1.5">
                   <span className="font-display font-bold text-xs tracking-tight text-white">
                     Ferricar IA
@@ -605,15 +604,13 @@ export const FerricarAIChat: React.FC<FerricarAIChatProps> = ({
                 className="pointer-events-none absolute -top-12 -right-10 w-44 h-44 rounded-full bg-indigo-500/25 blur-3xl"
               />
               <div className="relative flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="bg-white rounded-xl px-2 py-1 shadow-xs shrink-0 flex items-center justify-center">
-                    <img
-                      src={FERRICAR_LOGO_URL}
-                      alt="Ferricar"
-                      className="h-5 w-auto object-contain"
-                    />
-                  </div>
-                  <div className="min-w-0">
+                <div className="flex items-center gap-3 min-w-0">
+                  <img
+                    src={FERRICAR_LOGO_DARKBG_URL}
+                    alt="Ferricar"
+                    className="h-8 w-auto object-contain shrink-0 drop-shadow-[0_2px_10px_rgba(225,29,46,0.25)]"
+                  />
+                  <div className="min-w-0 border-l border-white/15 pl-2.5">
                     <div className="flex items-center gap-1.5">
                       <h2 className="font-display font-bold text-sm tracking-tight text-white truncate">
                         Ferricar Intelligence
@@ -705,20 +702,27 @@ export const FerricarAIChat: React.FC<FerricarAIChatProps> = ({
               {messages.length === 0 ? (
                 <div className="h-full flex flex-col justify-between gap-4 py-1">
                   <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-2xs text-left">
-                    <div className="flex items-center gap-3 mb-2.5">
-                      <div className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
-                        <Sparkles className="w-4.5 h-4.5 text-indigo-600" />
+                    <div className="flex items-center justify-between gap-3 mb-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-8 h-8 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
+                          <Sparkles className="w-4 h-4 text-indigo-600" />
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="text-xs font-bold text-slate-900 truncate">
+                            {userRole === 'admin'
+                              ? 'Hola, Coordinación Ferricar'
+                              : `Hola, ${formatoNombreCapital(loggedAuxiliarName.split(' ')[0] || 'Auxiliar')}`}
+                          </h3>
+                          <p className="text-[11px] text-slate-500">
+                            Pregúntame cualquier cifra o detalle de la operación.
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <h3 className="text-xs font-bold text-slate-900">
-                          {userRole === 'admin'
-                            ? 'Hola, Coordinación Ferricar'
-                            : `Hola, ${formatoNombreCapital(loggedAuxiliarName.split(' ')[0] || 'Auxiliar')}`}
-                        </h3>
-                        <p className="text-[11px] text-slate-500">
-                          Pregúntame cualquier cifra o detalle de la operación.
-                        </p>
-                      </div>
+                      <img
+                        src={FERRICAR_LOGO_LIGHTBG_URL}
+                        alt="Ferricar"
+                        className="h-7 w-auto object-contain shrink-0 opacity-95"
+                      />
                     </div>
                     <p className="text-[12px] leading-relaxed text-slate-600">
                       {userRole === 'admin'

@@ -19,7 +19,6 @@ import {
   TrendingUp,
   Unlock,
   CheckCircle2,
-  Truck,
   Radio,
   LockKeyhole,
   Eye,
@@ -1543,6 +1542,12 @@ export default function App() {
           transition={{ duration: 0.4, ease: 'easeOut' }}
           className="text-center z-10 max-w-md w-full bg-slate-800/80 backdrop-blur-2xl border border-slate-700 p-8 rounded-2xl shadow-2xl flex flex-col items-center"
         >
+          <img
+            src="/assets/ferricar-logo-darkbg.png"
+            alt="Ferricar"
+            className="h-10 w-auto object-contain mb-5 select-none drop-shadow-[0_2px_12px_rgba(225,29,46,0.25)]"
+          />
+
           <div className="relative mb-6 flex items-center justify-center">
             <motion.div
               animate={{ scale: [1, 1.4, 1], opacity: [0.5, 0, 0.5] }}
@@ -1631,26 +1636,27 @@ export default function App() {
 
         {/* HEADER */}
         <header className="relative z-10 w-full max-w-[1320px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="glass-subtle w-11 h-11 rounded-xl flex items-center justify-center shrink-0 relative">
-              <Truck className="w-5 h-5" style={{ color: 'var(--primary)' }} aria-hidden="true" />
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="relative shrink-0">
+              <img
+                src="/assets/ferricar-logo-darkbg.png"
+                alt="Ferricar"
+                className="h-11 sm:h-12 w-auto object-contain select-none drop-shadow-[0_4px_16px_rgba(0,0,0,0.45)]"
+              />
               {holidayMode && (
-                <SantaHatAccent className="w-7 h-5 absolute -top-2.5 -right-2 rotate-12 drop-shadow" />
+                <SantaHatAccent className="w-7 h-5 absolute -top-2.5 -left-1 -rotate-12 drop-shadow" />
               )}
             </div>
-            <div className="min-w-0">
-              <div
-                className="text-sm font-extrabold tracking-[0.2em] leading-none"
-                style={{ color: 'var(--foreground)' }}
-              >
-                FERRICAR
-              </div>
-              <div
-                className="font-login-mono text-[8px] uppercase tracking-[0.22em] mt-1.5"
+            <div
+              className="hidden sm:flex flex-col pl-3"
+              style={{ borderLeft: '1px solid var(--border)' }}
+            >
+              <span
+                className="font-login-mono text-[9px] uppercase tracking-[0.22em]"
                 style={{ color: 'var(--muted-foreground)' }}
               >
                 Logistics intelligence
-              </div>
+              </span>
             </div>
           </div>
 

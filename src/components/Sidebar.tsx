@@ -14,7 +14,6 @@ import {
   ChevronRight,
   ShieldCheck,
   UserCheck,
-  TrendingUp,
   X,
   Radio,
   Key
@@ -112,21 +111,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
             ))}
           </div>
         )}
-        <div className="flex items-center gap-3">
-          <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-indigo-950/40 shrink-0">
-            <TrendingUp className="w-5 h-5 text-white" />
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="relative shrink-0">
+            <img
+              src="/assets/ferricar-logo-darkbg.png"
+              alt="Ferricar S.A.S."
+              className="h-10 w-auto object-contain select-none drop-shadow-[0_2px_10px_rgba(225,29,46,0.22)]"
+            />
             {holidayMode && (
-              <SantaHatAccent className="w-6 h-5 absolute -top-2.5 -right-2 rotate-12 drop-shadow" />
+              <SantaHatAccent className="w-6 h-5 absolute -top-2.5 -left-1 -rotate-12 drop-shadow" />
             )}
           </div>
-          <div className="flex flex-col">
-            <div className="flex items-center gap-1.5">
-              <span className="font-display font-black text-base text-white tracking-tight">FERRICAR</span>
-              <span className="text-[9px] uppercase tracking-wider font-mono font-bold bg-indigo-500/20 text-indigo-300 px-1.5 py-0.5 rounded border border-indigo-500/30">
-                S.A.S
-              </span>
-            </div>
-            <span className="text-[11px] text-slate-400 font-medium truncate max-w-[140px]">
+          <div className="flex flex-col min-w-0">
+            <span className="text-[9px] uppercase tracking-wider font-mono font-bold bg-indigo-500/20 text-indigo-300 px-1.5 py-0.5 rounded border border-indigo-500/30 self-start">
+              S.A.S
+            </span>
+            <span className="text-[11px] text-slate-400 font-medium truncate mt-1">
               Coopidrogas Bello
             </span>
           </div>
