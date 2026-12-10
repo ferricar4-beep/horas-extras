@@ -20,6 +20,7 @@ import {
 import { AuxiliarStats, PeriodoFiltro, Registro } from '../types';
 import { formatoNombreCapital } from '../utils';
 import { buildFerricarAIContext, FaltasAuxiliarItem } from '../utils/aiContext';
+import { FerricarRobotMascot } from './FerricarRobotMascot';
 
 const FERRICAR_LOGO_DARKBG_URL = '/assets/ferricar-logo-darkbg.png';
 const FERRICAR_LOGO_LIGHTBG_URL = '/assets/ferricar-logo-transparent.png';
@@ -252,6 +253,7 @@ export const FerricarAIChat: React.FC<FerricarAIChatProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isLauncherHovered, setIsLauncherHovered] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputValue, setInputValue] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
@@ -531,50 +533,89 @@ export const FerricarAIChat: React.FC<FerricarAIChatProps> = ({
 
   return (
     <>
-      {/* BOTÓN FLOTANTE DE LANZAMIENTO */}
+      {/* BOTÓN FLOTANTE DE LANZAMIENTO CON ROBOT ANIMADO */}
       <AnimatePresence>
         {!isOpen && (
           <motion.button
             type="button"
-            initial={{ opacity: 0, scale: 0.85, y: 16 }}
+            initial={{ opacity: 0, scale: 0.85, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.85, y: 16 }}
+            exit={{ opacity: 0, scale: 0.85, y: 20 }}
             whileHover={{ y: -3, scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 360, damping: 24 }}
             onClick={() => setIsOpen(true)}
+            onMouseEnter={() => setIsLauncherHovered(true)}
+            onMouseLeave={() => setIsLauncherHovered(false)}
             aria-label="Abrir asistente inteligente Ferricar IA"
-            className="fixed bottom-5 right-5 z-[46] group cursor-pointer focus:outline-none"
+            className="fixed bottom-5 right-4 sm:right-6 z-[46] group cursor-pointer focus:outline-none pt-7 pl-4"
           >
-            {/* Halo luminoso índigo */}
-            <span
-              aria-hidden="true"
-              className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-indigo-500 via-violet-500 to-rose-500 opacity-35 blur-md group-hover:opacity-60 transition-opacity duration-300"
-            />
-            <div className="relative flex items-center gap-3 rounded-2xl bg-[#0B1020]/95 text-white pl-3 pr-4 py-2 border border-indigo-400/30 shadow-[0_18px_45px_-12px_rgba(15,23,42,0.7)] backdrop-blur-xl">
-              {/* Logo Ferricar translúcido directamente sobre el fondo */}
-              <img
-                src={FERRICAR_LOGO_DARKBG_URL}
-                alt="Ferricar"
-                className="h-7 w-auto object-contain shrink-0 drop-shadow-[0_2px_10px_rgba(225,29,46,0.28)]"
+            {/* Globo de diálogo flotante arriba del botón */}
+            <motion.div
+              animate={{ y: isLauncherHovered ? -4 : [0, -3, 0] }}
+              transition={
+                isLauncherHovered
+                  ? { duration: 0.2 }
+                  : { duration: 3, repeat: Infinity, ease: 'easeInOut' }
+              }
+              className="absolute -top-0.5 right-3 z-20 pointer-events-none"
+            >
+              <div className="relative bg-white text-slate-800 text-[11px] font-semibold px-3 py-1.5 rounded-xl shadow-[0_10px_26px_-6px_rgba(15,23,42,0.28)] border border-slate-200/90 whitespace-nowrap">
+                ¿En qué te ayudo hoy?
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-1.5 left-6 w-3 h-3 bg-white border-r border-b border-slate-200/90 rotate-45"
+                />
+              </div>
+            </motion.div>
+
+            {/* Contenedor con borde degradado rojo/índigo luminoso */}
+            <div className="relative">
+              {/* Halo exterior rojo-índigo */}
+              <span
+                aria-hidden="true"
+                className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-rose-500/45 via-indigo-500/30 to-rose-500/45 opacity-70 blur-md group-hover:opacity-100 transition-opacity duration-300"
               />
 
-              <div className="flex flex-col items-start text-left border-l border-white/15 pl-2.5 pr-1">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-display font-bold text-xs tracking-tight text-white">
-                    Ferricar IA
-                  </span>
-                  <Sparkles className="w-3.5 h-3.5 text-indigo-300 group-hover:rotate-12 transition-transform" />
+              {/* Borde luminoso degradado 1.5px */}
+              <div className="relative p-[1.5px] rounded-2xl bg-gradient-to-r from-[#EF4444]/85 via-[#A855F7]/50 to-[#EF4444]/85 shadow-[0_18px_42px_-12px_rgba(11,16,32,0.85)]">
+                <div className="relative flex items-center rounded-[14.5px] bg-gradient-to-br from-[#141A32] via-[#0F1426] to-[#1A1633] text-white pl-[84px] pr-4 py-2.5 backdrop-blur-xl min-w-[244px]">
+                  {/* Destellos sutiles dentro de la tarjeta */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-2 right-3 w-1 h-1 rounded-full bg-amber-200/70 animate-pulse"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-2 left-[74px] w-1 h-1 rounded-full bg-cyan-300/70 animate-ping"
+                  />
+
+                  <div className="flex flex-col items-start text-left">
+                    <div className="flex items-baseline gap-1.5 leading-none">
+                      <span className="font-display font-extrabold text-[19px] tracking-tight text-white">
+                        Ferricar
+                      </span>
+                      <span className="font-display font-extrabold text-[19px] tracking-tight text-[#EF4444] drop-shadow-[0_0_10px_rgba(239,68,68,0.45)]">
+                        IA
+                      </span>
+                    </div>
+
+                    <div className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/8 border border-white/12 group-hover:border-white/20 transition-colors">
+                      <span className="relative flex h-2 w-2 shrink-0">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+                      </span>
+                      <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.12em] text-slate-200">
+                        Consultar datos
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex items-center gap-1.5 mt-0.5">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
-                  </span>
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-slate-300">
-                    Consultar datos
-                  </span>
-                </div>
+              </div>
+
+              {/* Mascota Robot 3D Animada sobresaliendo a la izquierda */}
+              <div className="pointer-events-none absolute -left-5 -top-7 w-[88px] h-[102px] z-10">
+                <FerricarRobotMascot isHovered={isLauncherHovered} holidayMode={holidayMode} />
               </div>
             </div>
           </motion.button>
